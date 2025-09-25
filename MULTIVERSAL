@@ -1,0 +1,254 @@
+-- MonstirOnTop Multiversal Script (Beautiful Blue Tabbed GUI)
+
+if game.CoreGui:FindFirstChild("MonstirOnTopGUI") then
+    game.CoreGui.MonstirOnTopGUI:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MonstirOnTopGUI"
+ScreenGui.Parent = game.CoreGui
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 520, 0, 320)
+MainFrame.Position = UDim2.new(0.5, -260, 0.5, -160)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 10)
+MainCorner.Parent = MainFrame
+
+-- Title Bar
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 40)
+TitleBar.BackgroundColor3 = Color3.fromRGB(0, 100, 255)
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = MainFrame
+
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 10)
+TitleCorner.Parent = TitleBar
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -40, 1, 0)
+Title.Position = UDim2.new(0, 10, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "💙 MonstirOnTop Multiversal"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TitleBar
+
+-- Close Button
+local CloseButton = Instance.new("TextButton")
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Position = UDim2.new(1, -35, 0.5, -15)
+CloseButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseButton.Text = "X"
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.TextSize = 16
+CloseButton.TextColor3 = Color3.new(1,1,1)
+CloseButton.Parent = TitleBar
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 8)
+CloseCorner.Parent = CloseButton
+
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Tab buttons container
+local TabFrame = Instance.new("Frame")
+TabFrame.Size = UDim2.new(0, 140, 1, -50)
+TabFrame.Position = UDim2.new(0, 0, 0, 50)
+TabFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+TabFrame.BorderSizePixel = 0
+TabFrame.Parent = MainFrame
+
+local TabLayout = Instance.new("UIListLayout")
+TabLayout.SortOrder = Enum.SortOrder.LayoutOrder
+TabLayout.Padding = UDim.new(0, 6)
+TabLayout.Parent = TabFrame
+
+-- Content container
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Size = UDim2.new(1, -150, 1, -60)
+ContentFrame.Position = UDim2.new(0, 150, 0, 50)
+ContentFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+ContentFrame.BorderSizePixel = 0
+ContentFrame.Parent = MainFrame
+
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 10)
+ContentCorner.Parent = ContentFrame
+
+-- Tab system
+local tabs = {}
+local activeTab = nil
+
+local function createTab(name, buildPage)
+    local TabButton = Instance.new("TextButton")
+    TabButton.Size = UDim2.new(1, -12, 0, 35)
+    TabButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    TabButton.Text = name
+    TabButton.Font = Enum.Font.GothamBold
+    TabButton.TextSize = 14
+    TabButton.TextColor3 = Color3.fromRGB(200, 200, 200)
+    TabButton.Parent = TabFrame
+
+    local TabCorner = Instance.new("UICorner")
+    TabCorner.CornerRadius = UDim.new(0, 8)
+    TabCorner.Parent = TabButton
+
+    -- Hover effect
+    TabButton.MouseEnter:Connect(function()
+        if activeTab == nil or activeTab.Button ~= TabButton then
+            TabButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+        end
+    end)
+    TabButton.MouseLeave:Connect(function()
+        if activeTab == nil or activeTab.Button ~= TabButton then
+            TabButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+        end
+    end)
+
+    local Page = Instance.new("Frame")
+    Page.Size = UDim2.new(1, 0, 1, 0)
+    Page.BackgroundTransparency = 1
+    Page.Visible = false
+    Page.Parent = ContentFrame
+
+    buildPage(Page)
+
+    TabButton.MouseButton1Click:Connect(function()
+        if activeTab then
+            activeTab.Button.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+            activeTab.Button.TextColor3 = Color3.fromRGB(200, 200, 200)
+            activeTab.Page.Visible = false
+        end
+        TabButton.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+        TabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+        Page.Visible = true
+        activeTab = {Button = TabButton, Page = Page}
+    end)
+
+    table.insert(tabs, {Button = TabButton, Page = Page})
+    return Page
+end
+
+-- Tab 1: Lennon Hub
+createTab("Tab 1: Lennon Hub", function(Page)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 220, 0, 45)
+    Btn.Position = UDim2.new(0, 20, 0, 20)
+    Btn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    Btn.Text = "▶ Run Lennon Hub"
+    Btn.Font = Enum.Font.GothamBold
+    Btn.TextSize = 16
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.Parent = Page
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+
+    Btn.MouseButton1Click:Connect(function()
+        loadstring(game:HttpGet("https://pastefy.app/MJw2J4T6/raw"))()
+    end)
+end)
+
+-- Tab 2: Spawner Brainrot
+createTab("Tab 2: Spawner Brainrot", function(Page)
+    local Label = Instance.new("TextLabel")
+    Label.Size = UDim2.new(1, 0, 0, 40)
+    Label.Text = "🚧 Coming Soon!"
+    Label.Font = Enum.Font.GothamBold
+    Label.TextSize = 18
+    Label.TextColor3 = Color3.fromRGB(0, 170, 255)
+    Label.BackgroundTransparency = 1
+    Label.Parent = Page
+end)
+
+-- Tab 3: Ajjan Hub
+createTab("Tab 3: Ajjan Hub", function(Page)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 220, 0, 45)
+    Btn.Position = UDim2.new(0, 20, 0, 20)
+    Btn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    Btn.Text = "▶ Run Ajjan Hub"
+    Btn.Font = Enum.Font.GothamBold
+    Btn.TextSize = 16
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.Parent = Page
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+
+    Btn.MouseButton1Click:Connect(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/onliengamerop/Steal-a-brainrot/refs/heads/main/Protected_3771863424757750.lua.txt"))()
+    end)
+end)
+
+-- Tab 4: Invisible Steal
+createTab("Tab 4: Invisible Steal", function(Page)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 220, 0, 45)
+    Btn.Position = UDim2.new(0, 20, 0, 20)
+    Btn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    Btn.Text = "🔵 Tap to use Invisible Steal"
+    Btn.Font = Enum.Font.GothamBold
+    Btn.TextSize = 16
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.Parent = Page
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+end)
+
+-- Tab 5: Instant Steal
+createTab("Tab 5: Instant Steal", function(Page)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 220, 0, 45)
+    Btn.Position = UDim2.new(0, 20, 0, 20)
+    Btn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    Btn.Text = "🔵 Tap to use Instant Steal"
+    Btn.Font = Enum.Font.GothamBold
+    Btn.TextSize = 16
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.Parent = Page
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+end)
+
+-- Tab 6: FPS Devourer
+createTab("Tab 6: FPS Devourer", function(Page)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 220, 0, 45)
+    Btn.Position = UDim2.new(0, 20, 0, 20)
+    Btn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    Btn.Text = "🔵 Tap to use FPS Devourer"
+    Btn.Font = Enum.Font.GothamBold
+    Btn.TextSize = 16
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.Parent = Page
+
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+end)
+
+-- Show first tab by default
+tabs[1].Button.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+tabs[1].Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+tabs[1].Page.Visible = true
+activeTab = tabs[1]
